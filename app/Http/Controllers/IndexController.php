@@ -95,8 +95,9 @@ class IndexController extends Controller
             ->where('i_id', $i->id)
             ->where('j_id', $journal->j_id)
             ->where('status', 1)
-            ->orderBy('id', 'desc')
             ->get();
+
+        $articles = $this->sortByPage($articles);
 
         // return $articles;
         return view('articles', ['articles' => $articles, 'volume' => $v, 'issue' => $i, 'journal' => $journal]);
@@ -123,8 +124,12 @@ class IndexController extends Controller
     function article($slug){
 
         $data = DB::table('article')->where('slug', $slug)->first();
+        abort_if(!$data, 404);
 
-        return view('article', ['article' => $data]);
+        // Show the article's own journal (cover, quick links), not the site-wide default.
+        $journal = DB::table('journals')->where('j_id', $data->j_id)->first() ?? view()->shared('journal');
+
+        return view('article', ['article' => $data, 'journal' => $journal]);
     }
     function indexings($slug){
         $journal = DB::table('journals')->where('slug', $slug)->first();
@@ -137,6 +142,20 @@ class IndexController extends Controller
         // return $data;
 
         return view('indexings', ['indexings' => $data, 'journal' => $journal]);
+    }
+
+
+    /**
+     * Order an issue's articles by their page range ("1-5", "6-10", ...), using the
+     * first number in the page field. Articles without a page number go last.
+     */
+    private function sortByPage($articles)
+    {
+        return $articles->sortBy(function ($article) {
+            $start = preg_match('/\d+/', (string) $article->page, $m) ? (int) $m[0] : PHP_INT_MAX;
+
+            return [$start, $article->id];
+        })->values();
     }
 
 
@@ -153,8 +172,9 @@ class IndexController extends Controller
         $articles = DB::table('article')
             ->where('i_id', $i->id)
             ->where('status', 1)
-            ->orderBy('id', 'desc')
             ->get();
+
+        $articles = $this->sortByPage($articles);
 
         // return $articles;
         $journal = DB::table('journals')->where('j_id', $v->j_id)->first() ?? view()->shared('journal');
