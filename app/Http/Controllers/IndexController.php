@@ -99,7 +99,7 @@ class IndexController extends Controller
             ->get();
 
         // return $articles;
-        return view('articles', ['articles' => $articles, 'volume' => $v, 'issue' => $i]);
+        return view('articles', ['articles' => $articles, 'volume' => $v, 'issue' => $i, 'journal' => $journal]);
     }
 
 
@@ -157,7 +157,9 @@ class IndexController extends Controller
             ->get();
 
         // return $articles;
-        return view('articles', ['articles' => $articles, 'volume' => $v, 'issue' => $i]);
+        $journal = DB::table('journals')->where('j_id', $v->j_id)->first() ?? view()->shared('journal');
+
+        return view('articles', ['articles' => $articles, 'volume' => $v, 'issue' => $i, 'journal' => $journal]);
     }
 
 

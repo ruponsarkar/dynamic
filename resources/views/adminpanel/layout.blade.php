@@ -223,6 +223,31 @@
             </p>
             </a>
             </li> --}}
+                        <li
+                            class="nav-item has-treeview {{ request()->is('payment-*') ? 'menu-is-opening menu-open' : '' }}">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-money-check-alt"></i>
+                                <p>
+                                    Payments
+                                    <i class="fas fa-angle-left right"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="{{ URL('payment-transactions') }}"
+                                        class="nav-link {{ request()->is('payment-transactions') ? 'active' : '' }}">
+                                        <p class="p-4"><i class="fas fa-arrow-right"></i> Transactions</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ URL('payment-settings') }}"
+                                        class="nav-link {{ request()->is('payment-settings') ? 'active' : '' }}">
+                                        <p class="p-4"><i class="fas fa-arrow-right"></i> Settings</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
                         <li class="nav-item">
                             <a href="{{ URL('manege-pages') }}"
                                 class="nav-link {{ request()->is('manege-pages') ? 'active' : '' }}">

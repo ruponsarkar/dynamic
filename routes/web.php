@@ -5,6 +5,8 @@ use App\Http\Controllers\IndexController;
 use App\Http\Controllers\JournalController;
 use App\Http\Controllers\adminPanelController;
 use App\Http\Controllers\FormController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentAdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,6 +35,17 @@ Route::get('journal/{slug}', [IndexController::class, 'journal']);
 Route::get('article/{slug}', [IndexController::class, 'article']);
 Route::get('indexings/{slug}', [IndexController::class, 'indexings']);
 Route::get('current-issue', [IndexController::class, 'currentIssue']);
+
+// Payments (public)
+Route::get('payment', [PaymentController::class, 'index']);
+Route::get('payment/status/{reference}', [PaymentController::class, 'status']);
+Route::middleware('throttle:20,1')->group(function () {
+    Route::post('payment/razorpay/order', [PaymentController::class, 'razorpayOrder']);
+    Route::post('payment/razorpay/verify', [PaymentController::class, 'razorpayVerify']);
+    Route::post('payment/paypal/order', [PaymentController::class, 'paypalOrder']);
+    Route::post('payment/paypal/capture', [PaymentController::class, 'paypalCapture']);
+    Route::post('payment/manual', [PaymentController::class, 'manual']);
+});
 
 
 Route::get('conference' , [adminPanelController::class,'conference']);
@@ -151,6 +164,13 @@ Route::group(['middleware' => ['AuthCheck']], function () {
     
     
     
+    // Payments (admin)
+    Route::get('payment-settings', [PaymentAdminController::class, 'settings']);
+    Route::post('payment-settings', [PaymentAdminController::class, 'saveSettings']);
+    Route::get('payment-transactions', [PaymentAdminController::class, 'transactions']);
+    Route::post('payment-transactions/{id}/status', [PaymentAdminController::class, 'updateStatus']);
+    Route::post('payment-transactions/{id}/sync', [PaymentAdminController::class, 'sync']);
+
     Route::get('newsUpdation', [adminPanelController::class, 'newsUpdation']);
     Route::post('addnews', [adminPanelController::class, 'addnewsData']);
 

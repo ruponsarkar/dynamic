@@ -184,8 +184,8 @@
                             href="/archives">ARCHIVES</a></li> --}}
                 {{-- <li class="nav-item"><a class="nav-link {{ request()->is('conference') ? 'active' : '' }}"
                             href="/conference">CONFERENCE PROCEEDING</a></li> --}}
-                <li class="nav-item"><a class="nav-link {{ request()->is('contact-us') ? 'active' : '' }}"
-                        href="#">PAYMENTS</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->is('payment*') ? 'active' : '' }}"
+                        href="/payment">PAYMENTS</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->is('contact-us') ? 'active' : '' }}"
                         href="/contact-us">CONTACT US</a></li>
 
