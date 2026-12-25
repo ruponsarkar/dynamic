@@ -1,4 +1,4 @@
-<div class="publisher-article-list">
+<div class="{{ !empty($articleCards) ? 'dam-cards' : 'dam-article-list' }}">
     @forelse ($articles as $article)
         @php
             $articleJournal = isset($journals) ? $journals->firstWhere('j_id', $article->j_id) : null;
@@ -13,38 +13,68 @@
                 $doiHref = preg_match('~^https?://~i', $doiValue) ? $doiValue : 'https://doi.org/' . ltrim($doiValue, '/');
             }
         @endphp
-        <article class="publisher-article-card">
-            <div class="publisher-article-card-meta">
-                <span>{{ $article->article_type ?: 'Research article' }}</span>
-                @if ($publishedDate)
-                    <time datetime="{{ $publishedDate }}">Published {{ $publishedDate }}</time>
+        @if(!empty($articleCards))
+        <article class="dam-card">
+            @if($articleJournal)
+                <a class="dam-card-journal" href="{{ url('journal/' . $articleJournal->slug) }}">
+                    @include('partials.journal-cover', ['coverJournal' => $articleJournal])
+                    <span><small>Published in</small>{{ $articleJournal->j_name }}</span>
+                </a>
+            @endif
+            <div class="dam-card-body">
+                <p class="dam-card-meta">
+                    <strong>{{ $article->article_type ?: 'Research article' }}</strong>
+                    @if ($publishedDate)<time datetime="{{ $publishedDate }}">{{ strlen($publishedDate) === 10 ? date('j M Y', strtotime($publishedDate)) : $publishedDate }}</time>@endif
+                </p>
+                <h3><a href="{{ url('article/' . $article->slug) }}">{{ $article->name }}</a></h3>
+                <p class="dam-card-authors"><i class="bi bi-people" aria-hidden="true"></i><span>{!! \App\Support\ArticleAuthors::display($article->aname) !!}</span></p>
+                @if ($articleAbstract !== '')<p class="dam-card-abstract">{{ $articleAbstract }}</p>@endif
+                @if ($doiValue !== '' || $article->page)
+                    <dl>
+                        @if ($doiValue !== '')<div><dt>DOI</dt><dd><a href="{{ $doiHref }}" target="_blank" rel="noopener noreferrer">{{ preg_replace('~^https?://(dx\.)?doi\.org/~i', '', $doiValue) }}</a></dd></div>@endif
+                        @if ($article->page)<div><dt>Pages</dt><dd>{{ $article->page }}</dd></div>@endif
+                    </dl>
                 @endif
             </div>
-            <h3><a href="{{ url('article/' . $article->slug) }}">{{ $article->name }}</a></h3>
-            @if ($articleJournal)
-                <a class="publisher-article-card-journal" href="{{ url('journal/' . $articleJournal->slug) }}">{{ $articleJournal->j_name }}</a>
-            @endif
-            <p class="publisher-article-card-authors"><strong>Authors</strong> {!! \App\Support\ArticleAuthors::display($article->aname) !!}</p>
-            @if ($articleAbstract !== '')
-                <p class="publisher-article-card-abstract">{{ $articleAbstract }}</p>
-            @endif
-            <div class="publisher-article-card-details">
-                @if ($doiValue !== '')
-                    <span><strong>DOI</strong> <a href="{{ $doiHref }}" target="_blank" rel="noopener noreferrer">{{ $doiValue }}</a></span>
-                @endif
-                @if ($article->page)
-                    <span><strong>Pages</strong> {{ $article->page }}</span>
-                @endif
-            </div>
-            <div class="publisher-article-card-actions">
-                <a href="{{ url('article/' . $article->slug) }}">Read article <span aria-hidden="true">↗</span></a>
-                @if ($article->file)
-                    <a href="{{ asset('assets/articles/' . $article->file) }}" target="_blank" rel="noopener noreferrer">Download PDF <span aria-hidden="true">↓</span></a>
-                @endif
+            <div class="dam-card-actions">
+                <a href="{{ url('article/' . $article->slug) }}">Read article <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                @if ($article->file)<a href="{{ asset('assets/articles/' . $article->file) }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Download PDF</a>@endif
             </div>
         </article>
+        @else
+        <article class="dam-article">
+            <div class="dam-article-meta">
+                <strong>{{ $article->article_type ?: 'Research article' }}</strong>
+                @if ($publishedDate)
+                    <time datetime="{{ $publishedDate }}">{{ strlen($publishedDate) === 10 ? date('j F Y', strtotime($publishedDate)) : $publishedDate }}</time>
+                @endif
+                @if ($article->page)
+                    <span>Pages {{ $article->page }}</span>
+                @endif
+            </div>
+            <div>
+                <h3><a href="{{ url('article/' . $article->slug) }}">{{ $article->name }}</a></h3>
+                <p class="dam-article-authors">{!! \App\Support\ArticleAuthors::display($article->aname) !!}</p>
+                @if ($articleJournal && empty($hideJournal))
+                    <a class="dam-article-journal" href="{{ url('journal/' . $articleJournal->slug) }}">{{ $articleJournal->j_name }}</a>
+                @endif
+                @if ($articleAbstract !== '')
+                    <p class="dam-article-abstract">{{ $articleAbstract }}</p>
+                @endif
+                <div class="dam-article-actions">
+                    <a href="{{ url('article/' . $article->slug) }}">Read article</a>
+                    @if ($article->file)
+                        <a href="{{ asset('assets/articles/' . $article->file) }}" target="_blank" rel="noopener noreferrer">Download PDF</a>
+                    @endif
+                    @if ($doiValue !== '')
+                        <a class="dam-article-doi" href="{{ $doiHref }}" target="_blank" rel="noopener noreferrer">{{ preg_match('~^https?://~i', $doiValue) ? $doiValue : 'DOI ' . $doiValue }}</a>
+                    @endif
+                </div>
+            </div>
+        </article>
+        @endif
     @empty
-        <div class="publisher-article-list-empty">
+        <div class="dam-empty">
             <strong>No articles are available here yet.</strong>
             <span>Check back soon for newly published research.</span>
         </div>

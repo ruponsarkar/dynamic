@@ -6,78 +6,63 @@
 @section('title', $article->name)
 @section('description', \Illuminate\Support\Str::limit(\App\Support\ScholarlyMetadata::text($article->abstract), 200))
 @section('meta_type', 'article')
-@section('meta_image', url('assets/journals/img/' . $journal->photo))
+@section('meta_image', empty($journal->photo) || in_array($journal->photo, config('brand.retired_covers', []), true) ? asset('assets/brand-share.png') : url('assets/journals/img/' . $journal->photo))
 @section('meta_tags')
     @include('partials.scholarly-metadata')
 @endsection
 
 @section('content')
-    <main class="publisher-interior-page publisher-article-page">
-        <div class="container py-4 py-lg-5">
-            <div class="row g-4 align-items-start">
-                <aside class="col-lg-3 order-2">
-                    <div class="publisher-interior-cover">
-                        <img src="{{ url('assets/journals/img/' . $journal->photo) }}" alt="{{ $journal->j_name }} cover">
-                        <div class="publisher-article-journal-name">{{ $journal->j_name }}</div>
-                    </div>
-                    @include('partials.quicklinks1')
-                </aside>
-
-                <article class="col-lg-9 order-1">
-                    <header class="publisher-page-hero publisher-article-hero">
-                        <p class="publisher-eyebrow">Research article <span aria-hidden="true">·</span> {{ $journal->j_name }}</p>
-                        <h1>{{ $article->name }}</h1>
-                        <div class="publisher-article-authors">
-                            <span class="publisher-article-meta-label">Author(s)</span>
-                            <div>{!! \App\Support\ArticleAuthors::display($article->aname) !!}</div>
-                            @if (trim((string) $article->designation) !== '')
-                                <div class="publisher-article-affiliations">{!! \App\Support\ArticleAuthors::display($article->designation) !!}</div>
-                            @endif
-                        </div>
-                        <div class="publisher-article-dates">
-                            @foreach (['received' => 'Received', 'accepted' => 'Accepted', 'published_date' => 'Published'] as $field => $label)
-                                @if ($displayDate = \App\Support\ScholarlyMetadata::date($article->$field))
-                                    <span><small>{{ $label }}</small><strong>{{ $displayDate }}</strong></span>
-                                @endif
-                            @endforeach
-                        </div>
-                        @if ($article->doi)
-                            <a class="publisher-article-doi" href="{{ $article->doi }}" target="_blank" rel="noopener noreferrer">DOI <span>{{ $article->doi }}</span> ↗</a>
-                        @endif
-                    </header>
-
-                    <section class="publisher-article-content-card">
-                        <section class="publisher-article-content-block">
-                            <p class="publisher-eyebrow">Article overview</p>
-                            <h2>Abstract</h2>
-                            <div class="publisher-rich-content">{!! $article->abstract !!}</div>
-                        </section>
-
-                        @if ($article->keywords)
-                            <section class="publisher-article-keywords">
-                                <h2>Keywords</h2>
-                                <p>{{ $article->keywords }}</p>
-                            </section>
-                        @endif
-
-                        @if ($article->email || $article->orcid_id)
-                            <section class="publisher-article-contact-row">
-                                @if ($article->email)
-                                    <div><small>Correspondence</small><a href="mailto:{{ $article->email }}">{{ $article->email }}</a></div>
-                                @endif
-                                @if ($article->orcid_id)
-                                    <div><small>ORCID iD</small><span>{{ $article->orcid_id }}</span></div>
-                                @endif
-                            </section>
-                        @endif
-
-                        <div class="publisher-article-download-row">
-                            <span><strong>Read the full paper</strong><small>Download the published article as a PDF.</small></span>
-                            <a class="publisher-button publisher-article-download" href="{{ url('assets/articles/' . $article->file) }}" target="_blank" rel="noopener noreferrer">Download PDF <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </section>
-                </article>
+    @php
+        $doiValue = preg_replace('~^doi:\s*~i', '', trim((string) $article->doi));
+        $doiHref = preg_match('~^https?://~i', $doiValue) ? $doiValue : 'https://doi.org/' . ltrim($doiValue, '/');
+    @endphp
+    <article>
+        <header class="dam-pagehead dam-articlehead">
+            <div class="container">
+                <p class="dam-crumb">
+                    <a href="{{ url('journal/' . $journal->slug) }}">{{ $journal->j_name }}</a>
+                    @if ($volume && $issue)
+                        <a href="{{ url('archives/' . $journal->slug . '/' . $volume->slug . '/' . $issue->slug) }}?i={{ $issue->id }}&v={{ $volume->id }}">{{ $volume->name }}, {{ $issue->name }} ({{ $volume->year }})</a>
+                    @endif
+                </p>
+                <h1>{{ $article->name }}</h1>
+                <p class="dam-articlehead-authors">{!! \App\Support\ArticleAuthors::display($article->aname) !!}</p>
+                @if (trim((string) $article->designation) !== '')
+                    <p class="dam-articlehead-affiliations">{!! \App\Support\ArticleAuthors::display($article->designation) !!}</p>
+                @endif
             </div>
+        </header>
+        <div class="container dam-section dam-split">
+            <div>
+                <section>
+                    <h2>Abstract</h2>
+                    <div class="dam-prose dam-prose-serif">{!! $article->abstract !!}</div>
+                </section>
+                @if ($article->keywords)
+                    <section>
+                        <h2>Keywords</h2>
+                        <p class="dam-prose">{{ $article->keywords }}</p>
+                    </section>
+                @endif
+            </div>
+            <aside>
+                @if ($article->file)
+                    <a class="dam-button dam-button-block" href="{{ url('assets/articles/' . $article->file) }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Download PDF</a>
+                @endif
+                <dl class="dam-facts">
+                    <div><dt>Article type</dt><dd>{{ $article->article_type ?: 'Research article' }}</dd></div>
+                    @foreach (['received' => 'Received', 'accepted' => 'Accepted', 'published_date' => 'Published'] as $field => $label)
+                        @if ($displayDate = \App\Support\ScholarlyMetadata::date($article->$field))
+                            <div><dt>{{ $label }}</dt><dd>{{ strlen($displayDate) === 10 ? date('j F Y', strtotime($displayDate)) : $displayDate }}</dd></div>
+                        @endif
+                    @endforeach
+                    @if ($article->page)<div><dt>Pages</dt><dd>{{ $article->page }}</dd></div>@endif
+                    @if ($doiValue !== '')<div><dt>DOI</dt><dd><a href="{{ $doiHref }}" target="_blank" rel="noopener noreferrer">{{ $doiValue }}</a></dd></div>@endif
+                    @if ($article->email)<div><dt>Correspondence</dt><dd><a href="mailto:{{ $article->email }}">{{ $article->email }}</a></dd></div>@endif
+                    @if ($article->orcid_id)<div><dt>ORCID iD</dt><dd>{{ $article->orcid_id }}</dd></div>@endif
+                </dl>
+                @include('partials.quicklinks1')
+            </aside>
         </div>
-    </main>
+    </article>
 @endsection

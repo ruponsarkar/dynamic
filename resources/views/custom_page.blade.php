@@ -4,39 +4,15 @@
 @section('description', \App\Support\ScholarlyMetadata::text($data->meta_description ?? ''))
 
 @section('content')
-
-    <div>
-        <!-- MAIN CONTENT GRID -->
-        <div class="container mt-4">
-
-            <div class="row">
-
-                <!-- LEFT SECTION -->
-                <div class="col-md-9 order-1">
-                    <div class="card-c cus-padding">
-                        {!! $data->data !!}
-                    </div>
-
-
-
-                </div>
-
-                <!-- RIGHT SIDEBAR -->
-                <div class="col-md-3 order-2">
-
-
-
-                    @include('partials.quicklinks1')
-                    {{-- @include('partials.top_editors') --}}
-
-
-                </div>
-
-
-
-            </div>
-        </div>
+    @php
+        // Titles typed in all capitals in the admin panel are shown in sentence case.
+        $pageHeading = mb_strtoupper($data->page_title) === $data->page_title
+            ? \Illuminate\Support\Str::ucfirst(mb_strtolower($data->page_title))
+            : $data->page_title;
+    @endphp
+    @include('partials.page-head', ['heading' => $pageHeading])
+    <div class="container dam-section dam-split">
+        <div class="dam-prose dam-prose-page">{!! $data->data !!}</div>
+        <aside>@include('partials.quicklinks1')</aside>
     </div>
-
-
 @endsection

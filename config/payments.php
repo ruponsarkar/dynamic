@@ -230,7 +230,7 @@ return [
 
 
     'bank' => [
-        'account_name' => env('PAYMENTS_BANK_ACCOUNT_NAME', 'IRGS Publisher'),
+        'account_name' => env('PAYMENTS_BANK_ACCOUNT_NAME', 'DAM Publisher'),
         'account_number' => env('PAYMENTS_BANK_ACCOUNT_NUMBER', 'XXXXXXXXXXXX'),
         'bank_name' => env('PAYMENTS_BANK_NAME', 'Your Bank Name'),
         'branch' => env('PAYMENTS_BANK_BRANCH', 'Main Branch'),

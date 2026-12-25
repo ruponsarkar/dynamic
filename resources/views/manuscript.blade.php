@@ -2,162 +2,79 @@
 
 @section('title', 'Manuscript')
 
-
-
 @section('content')
-
-<div>
-    <!-- MAIN CONTENT GRID -->
-    <div class="container mt-4">
-
-       <div class="row">
-
-           <!-- LEFT SECTION -->
-           <div class="col-md-9 order-1">
-            <div class="container-fluid">
-
-                <div class="row manuscript-bg pb-3">
-                    <div class=" manuscript-form pb-3 card-c cus-padding">
-                        <div class="h3 fw-bold text-center p-3">Manuscript Submission</div>
-        
-                        @if (session()->has('message'))
-                            <div class="alert alert-success text-center">
-                                {{ session()->get('message') }}
-                            </div>
-                        @endif
-        
-                        @if ($errors->any())
-                        <div class="alert alert-danger" role="alert">
-                            <ul>
-                                @foreach ($errors->all() as $e)
-                                    <li>{{ $e }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                        @endif
-
-                        <form method="POST" action="{{ url('submit_manuscript') }}" enctype="multipart/form-data">
-                            @csrf
-                            <div class="row mb-3">
-                                <label for="submission-mode" class="col-sm-4 col-form-label">Select Mode</label>
-                                <div class="col-sm-8">
-                                    <select class="form-select" id="submission-mode" name="mode" required>
-                                        <option value="">Select</option>
-                                        <option value="Normal Mode" {{ old('mode') == 'Normal Mode' ? 'selected' : '' }}>Normal Mode</option>
-                                        <option value="Fast Track Mode" {{ old('mode') == 'Fast Track Mode' ? 'selected' : '' }}>Fast Track Mode</option>
-                                    </select>
-                                </div>
-                            </div>
-        
-                            <div class="row mb-3">
-                                <label for="article-type" class="col-sm-4 col-form-label">Article Type</label>
-                                <div class="col-sm-8">
-                                    <select class="form-select" id="article-type" name="type" required>
-                                        <option value="">Select</option>
-                                        <option value="Research article" {{ old('type') == 'Research article' ? 'selected' : '' }}>Research article</option>
-                                        <option value="Review article" {{ old('type') == 'Review article' ? 'selected' : '' }}>Review article</option>
-                                        <option value="Short Communication" {{ old('type') == 'Short Communication' ? 'selected' : '' }}>Short Communication</option>
-                                        <option value="Case Report" {{ old('type') == 'Case Report' ? 'selected' : '' }}>Case Report</option>
-                                        <option value="Letter to editor" {{ old('type') == 'Letter to editor' ? 'selected' : '' }}>Letter to editor</option>
-                                    </select>
-                                </div>
-                            </div>
-        
-                            <div class="row mb-3">
-                                <label for="journal-id" class="col-sm-4 col-form-label">Select Journal</label>
-                                <div class="col-sm-8">
-                                    <select class="form-select" id="journal-id" name="journal" required>
-                                        <option value="">Select</option>
-                                        @foreach ($journals as $data)
-                                            <option value="{{ $data->j_id }}" {{ old('journal') == $data->j_id ? 'selected' : '' }}> {{ $data->j_name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-        
-                            <div class="row mb-3">
-                                <label for="corresponding-author" class="col-sm-4 col-form-label">Corresponding Author</label>
-                                <div class="col-sm-8">
-                                    <input type="text" id="corresponding-author" name="author" class="form-control" placeholder="Full Name" required
-                                        value="{{ old('author', $author->name ?? '') }}">
-                                </div>
-                            </div>
-        
-                            <div class="row mb-3">
-                                <label for="author-affiliation" class="col-sm-4 col-form-label">Full Affiliation</label>
-                                <div class="col-sm-8">
-                                    <textarea id="author-affiliation" name="affiliation" class="form-control" placeholder="Affiliation" required>{{ old('affiliation', $author->affiliation ?? '') }}</textarea>
-                                </div>
-                            </div>
-        
-                            <div class="row mb-3">
-                                <label for="author-email" class="col-sm-4 col-form-label">Email</label>
-                                <div class="col-sm-8">
-                                    <input type="email" id="author-email" name="mail" class="form-control" placeholder="Email" required
-                                        value="{{ old('mail', $author->email ?? '') }}">
-                                </div>
-                            </div>
-                            {{-- <div class="row mb-3">
-                                <label for="Email" class="col-sm-4 col-form-label">Orcid-id</label>
-                                <div class="col-sm-8">
-                                    <input type="text" name="orcid_id" class="form-control" placeholder="Orcid-id">
-                                </div>
-                            </div> --}}
-        
-                            <div class="row mb-3">
-                                <label for="author-mobile" class="col-sm-4 col-form-label">Mobile</label>
-                                <div class="col-sm-8">
-                                    <input type="text" id="author-mobile" name="mobile" class="form-control" required
-                                        placeholder="Mobile Number (Country code mandatory)"
-                                        value="{{ old('mobile', $author->mobile ?? '') }}">
-                                </div>
-                            </div>
-        
-                            <div class="row mb-3">
-                                <label for="manuscript-title" class="col-sm-4 col-form-label">Manuscript Title</label>
-                                <div class="col-sm-8">
-                                    <input type="text" id="manuscript-title" name="manuscript" class="form-control" placeholder="Manuscript Title" required
-                                        value="{{ old('manuscript') }}">
-                                </div>
-                            </div>
-        
-                            <div class="row mb-3">
-                                <label for="manuscript-file" class="col-sm-4 col-form-label">Choose a file to upload</label>
-                                <div class="col-sm-8">
-                                    <input class="form-control" name="file" type="file" id="manuscript-file" accept=".pdf,.docx" required>
-                                    <small class="form-text text-muted">PDF or DOCX, up to 20 MB.</small>
-                                </div>
-                            </div>
-        
-                            <div class="col-12 text-center">
-                                <button type="submit" class="btn effect01">Submit Manuscript</button>
-                            </div>
-                        </form>
+    @include('partials.page-head', ['heading' => 'Submit a manuscript', 'lead' => 'Complete the details below and upload your paper. You can follow its progress from your author dashboard.'])
+    <div class="container dam-section dam-split">
+        <div>
+            @include('partials.form-feedback')
+            <form class="dam-form" method="POST" action="{{ url('submit_manuscript') }}" enctype="multipart/form-data">
+                @csrf
+                <h2>Your manuscript</h2>
+                <div class="dam-form-grid">
+                    <div class="is-wide">
+                        <label for="manuscript-title">Manuscript title</label>
+                        <input class="form-control" type="text" id="manuscript-title" name="manuscript" value="{{ old('manuscript') }}" required>
+                    </div>
+                    <div class="is-wide">
+                        <label for="journal-id">Journal</label>
+                        <select class="form-select" id="journal-id" name="journal" required>
+                            <option value="">Select a journal</option>
+                            @foreach ($journals as $data)
+                                <option value="{{ $data->j_id }}" {{ old('journal') == $data->j_id ? 'selected' : '' }}>{{ $data->j_name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label for="article-type">Article type</label>
+                        <select class="form-select" id="article-type" name="type" required>
+                            <option value="">Select a type</option>
+                        <option value="Research article" {{ old('type') == 'Research article' ? 'selected' : '' }}>Research article</option>
+                        <option value="Review article" {{ old('type') == 'Review article' ? 'selected' : '' }}>Review article</option>
+                        <option value="Short Communication" {{ old('type') == 'Short Communication' ? 'selected' : '' }}>Short Communication</option>
+                        <option value="Case Report" {{ old('type') == 'Case Report' ? 'selected' : '' }}>Case Report</option>
+                        <option value="Letter to editor" {{ old('type') == 'Letter to editor' ? 'selected' : '' }}>Letter to editor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="submission-mode">Mode</label>
+                        <select class="form-select" id="submission-mode" name="mode" required>
+                            <option value="">Select a mode</option>
+                        <option value="Normal Mode" {{ old('mode') == 'Normal Mode' ? 'selected' : '' }}>Normal Mode</option>
+                        <option value="Fast Track Mode" {{ old('mode') == 'Fast Track Mode' ? 'selected' : '' }}>Fast Track Mode</option>
+                        </select>
+                    </div>
+                    <div class="is-wide">
+                        <label for="manuscript-file">Manuscript file</label>
+                        <input class="form-control" name="file" type="file" id="manuscript-file" accept=".pdf,.docx" aria-describedby="manuscript-file-help" required>
+                        <small id="manuscript-file-help">PDF or DOCX, up to 20 MB.</small>
                     </div>
                 </div>
-        
-            </div>
-
-
-           </div>
-
-           <!-- RIGHT SIDEBAR -->
-           <div class="col-md-3 order-2">
-
-
-
+                <h2>Corresponding author</h2>
+                <div class="dam-form-grid">
+                    <div class="is-wide">
+                        <label for="corresponding-author">Full name</label>
+                        <input class="form-control" type="text" id="corresponding-author" name="author" value="{{ old('author', $author->name ?? '') }}" autocomplete="name" required>
+                    </div>
+                    <div>
+                        <label for="author-email">Email</label>
+                        <input class="form-control" type="email" id="author-email" name="mail" value="{{ old('mail', $author->email ?? '') }}" autocomplete="email" required>
+                    </div>
+                    <div>
+                        <label for="author-mobile">Mobile</label>
+                        <input class="form-control" type="text" id="author-mobile" name="mobile" value="{{ old('mobile', $author->mobile ?? '') }}" aria-describedby="author-mobile-help" autocomplete="tel" required>
+                        <small id="author-mobile-help">Include your country code.</small>
+                    </div>
+                    <div class="is-wide">
+                        <label for="author-affiliation">Full affiliation</label>
+                        <textarea class="form-control" id="author-affiliation" name="affiliation" rows="3" required>{{ old('affiliation', $author->affiliation ?? '') }}</textarea>
+                    </div>
+                </div>
+                <button type="submit" class="dam-button">Submit manuscript</button>
+            </form>
+        </div>
+        <aside>
             @include('partials.quicklinks1')
             @include('partials.top_editors')
-
-
-           </div>
-
-
-
-       </div>
-   </div>
-</div>
-
-  
-
+        </aside>
+    </div>
 @endsection

@@ -28,16 +28,10 @@
         ];
     }
 @endphp
-<nav class="publisher-internal-quicklinks" aria-label="Quick links">
-    <p class="publisher-eyebrow">For authors</p>
-    <h2>Quick links</h2>
-    <a class="publisher-internal-quicklinks-primary" href="{{ url('manuscript') }}">
-        <span><small>Start here</small><strong>Submit manuscript</strong></span>
-        <span aria-hidden="true">↗</span>
-    </a>
+<nav class="dam-quicklinks" aria-label="Quick links">
+    <h2 class="dam-panel-head"><i class="bi bi-pen" aria-hidden="true"></i> For authors</h2>
+    <a class="dam-button" href="{{ url('manuscript') }}">Submit manuscript</a>
     @foreach ($quickLinks as $link)
-        <a href="{{ $link['url'] }}" @if (!empty($link['external'])) target="_blank" rel="noopener noreferrer" @endif>
-            {{ $link['label'] }} <span aria-hidden="true">↗</span>
-        </a>
+        <a href="{{ $link['url'] }}" @if (!empty($link['external'])) target="_blank" rel="noopener noreferrer" @endif>{{ $link['label'] }}</a>
     @endforeach
 </nav>

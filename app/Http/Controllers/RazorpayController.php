@@ -38,7 +38,7 @@ class RazorpayController extends Controller
         }
 
         $amountInSubunits = $this->convertToSubunits($option['amount']);
-        $receipt = 'irgs_' . now()->format('YmdHis') . '_' . str_pad((string) random_int(1, 999999), 6, '0', STR_PAD_LEFT);
+        $receipt = 'dam_' . now()->format('YmdHis') . '_' . str_pad((string) random_int(1, 999999), 6, '0', STR_PAD_LEFT);
 
         $response = Http::withBasicAuth($keyId, $keySecret)
             ->acceptJson()
@@ -86,7 +86,7 @@ class RazorpayController extends Controller
             'id' => $payload['id'] ?? null,
             'amount' => $amountInSubunits,
             'currency' => $currency,
-            'name' => config('services.razorpay.company_name', 'IRGS Publisher'),
+            'name' => config('services.razorpay.company_name', 'DAM Publisher'),
             'description' => $option['label'],
             'prefill' => [
                 'name' => $request->name,

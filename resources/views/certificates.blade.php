@@ -1,55 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Certificates')
+@section('title', 'Certificates | ' . $journal->j_name)
 
 @section('content')
-    <div>
-        <div class="container mt-4">
-            <div class="row">
-                <div class="col-md-3 order-2">
-                    <div class="card-c mb-3">
-                        <img class="img-fluid" src="{{ url('assets/journals/img/' . $journal->photo) }}" alt="Image"
-                            style="width: 100%; object-fit: contain;">
-                    </div>
-
-                    @include('partials.quicklinks1')
-                </div>
-
-                <div class="col-md-9 order-1">
-                    <div class="card-c">
-                        <div class="card-header">
-                            <div class="h-box">
-                                <div class="h-box-text p-2">
-                                    Certificates | {{ $journal->j_name }}
-                                </div>
-                            </div>
-                        </div>
-                        <br>
-
-                        <div class="row px-4 pb-4">
-                            @forelse ($certificates as $certificate)
-                                <div class="col-md-4 mb-4">
-                                    <div class="card-c h-100 p-2">
-                                        <img class="img-fluid"
-                                            src="{{ url('/assets/certificates/img/' . $certificate->img) }}"
-                                            alt="{{ $certificate->title ?: 'Certificate' }}"
-                                            style="width: 100%; object-fit: contain;">
-                                        @if ($certificate->title)
-                                            <div class="text-center mt-2">
-                                                <small><b>{{ $certificate->title }}</b></small>
-                                            </div>
-                                        @endif
-                                    </div>
-                                </div>
-                            @empty
-                                <div class="col-12">
-                                    <p class="text-center mb-0">No certificates found for this journal.</p>
-                                </div>
-                            @endforelse
-                        </div>
-                    </div>
-                </div>
-            </div>
+    @include('partials.journal-head', ['activeJournalTab' => 'certificates', 'headingTag' => 'p'])
+    <div class="container dam-section dam-split">
+        <div>
+            <h1>Certificates</h1>
+            @if ($certificates->isNotEmpty())
+                @include('partials.certificate-grid')
+            @else
+                <div class="dam-empty"><p>No certificates are available for this journal yet.</p></div>
+            @endif
         </div>
+        <aside>@include('partials.quicklinks1')</aside>
     </div>
 @endsection

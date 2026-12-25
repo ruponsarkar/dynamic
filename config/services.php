@@ -43,8 +43,8 @@ return [
         'key_secret' => env('RAZORPAY_KEY_SECRET'),
         'base_url' => env('RAZORPAY_BASE_URL', 'https://api.razorpay.com'),
         'currency' => env('RAZORPAY_CURRENCY', 'INR'),
-        'company_name' => env('RAZORPAY_COMPANY_NAME', 'IRGS Publisher'),
-        'theme_color' => env('RAZORPAY_THEME_COLOR', '#0d3b8e'),
+        'company_name' => env('RAZORPAY_COMPANY_NAME', 'DAM Publisher'),
+        'theme_color' => env('RAZORPAY_THEME_COLOR', '#5c1030'),
     ],
 
 ];

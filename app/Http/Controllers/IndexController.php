@@ -42,10 +42,9 @@ class IndexController extends Controller
                     ->where('issues.active', 1);
             })
             ->where('article.status', 1)
-            ->whereNotNull('article.accepted')
+            // Only the published date decides visibility. "Today" is India's date; the app clock is UTC.
             ->whereNotNull('article.published_date')
-            ->whereDate('article.accepted', '<=', now()->toDateString())
-            ->whereDate('article.published_date', '<=', now()->toDateString())
+            ->whereDate('article.published_date', '<=', now('Asia/Kolkata')->toDateString())
             ->select('article.*')
             ->orderBy('article.id', 'desc')
             ->limit(6)

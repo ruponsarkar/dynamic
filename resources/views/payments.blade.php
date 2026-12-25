@@ -3,278 +3,9 @@
 @section('title', 'Payments')
 
 @section('content')
-    <style>
-        .payments-page {
-            --payments-blue: #0d3b8e;
-            --payments-accent: #0ea5e9;
-            --payments-gold: #f4b400;
-            --payments-bg: #eef4ff;
-            --payments-border: #d7e3ff;
-        }
-
-        .payments-hero {
-            background: linear-gradient(135deg, var(--payments-blue), #0a64c5);
-            color: #fff;
-            border-radius: 24px;
-            padding: 32px;
-            box-shadow: 0 18px 40px rgba(13, 59, 142, 0.18);
-        }
-
-        .payments-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .payment-card {
-            background: #fff;
-            border: 1px solid var(--payments-border);
-            border-radius: 22px;
-            padding: 24px;
-            height: 100%;
-            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
-        }
-
-        .payment-card-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 14px;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .payment-card-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 22px;
-        }
-
-        .payment-icon-upi {
-            background: linear-gradient(135deg, #16a34a, #22c55e);
-        }
-
-        .payment-icon-paypal {
-            background: linear-gradient(135deg, #003087, #0070ba);
-        }
-
-        .payment-icon-bank {
-            background: linear-gradient(135deg, #7c3aed, #2563eb);
-        }
-
-        .payment-icon-razorpay {
-            background: linear-gradient(135deg, #1a4fff, #4f7cff);
-        }
-
-        .payment-qr-box {
-            min-height: 240px;
-            border: 2px dashed #b7cdfd;
-            border-radius: 18px;
-            background: var(--payments-bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            overflow: hidden;
-        }
-
-        .payment-qr-box img {
-            width: 100%;
-            max-width: 240px;
-            border-radius: 16px;
-            object-fit: contain;
-            background: #fff;
-            padding: 10px;
-        }
-
-        .payment-placeholder {
-            text-align: center;
-            color: #37517e;
-        }
-
-        .payment-placeholder i {
-            font-size: 48px;
-            display: block;
-            margin-bottom: 12px;
-        }
-
-        .payment-meta {
-            background: #f8fbff;
-            border: 1px solid #deebff;
-            border-radius: 16px;
-            padding: 16px;
-            margin-top: 18px;
-        }
-
-        .payment-meta strong {
-            color: #0f172a;
-        }
-
-        .payment-bank-list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .payment-bank-list li {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 11px 0;
-            border-bottom: 1px solid #e9eef8;
-        }
-
-        .payment-bank-list li:last-child {
-            border-bottom: 0;
-        }
-
-        .payment-bank-label {
-            color: #475569;
-            font-weight: 600;
-        }
-
-        .payment-bank-value {
-            color: #0f172a;
-            font-weight: 700;
-            text-align: right;
-        }
-
-        .payment-note {
-            border-left: 4px solid var(--payments-gold);
-            background: #fff8db;
-            color: #5f4b00;
-            border-radius: 12px;
-            padding: 14px 16px;
-        }
-
-        .payment-list {
-            margin: 0;
-            padding-left: 18px;
-            color: #334155;
-        }
-
-        .payment-list li {
-            margin-bottom: 10px;
-        }
-
-        .payment-contact {
-            background: linear-gradient(135deg, #f8fbff, #eef4ff);
-            border: 1px solid #d7e3ff;
-            border-radius: 18px;
-            padding: 20px;
-        }
-
-        .payment-select {
-            border: 1px solid #cfe0ff;
-            border-radius: 14px;
-            padding: 12px 14px;
-            background: #f8fbff;
-        }
-
-        .payment-select-label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .payment-input {
-            border: 1px solid #cfe0ff;
-            border-radius: 14px;
-            padding: 12px 14px;
-            background: #fff;
-        }
-
-        .payment-action {
-            border: 0;
-            border-radius: 14px;
-            padding: 13px 18px;
-            font-weight: 700;
-            color: #fff;
-            background: linear-gradient(135deg, #1a4fff, #0d3b8e);
-            width: 100%;
-        }
-
-        .payment-action:disabled {
-            opacity: 0.65;
-        }
-
-        #paypal-button-container {
-            min-height: 46px;
-        }
-
-        .gateway-status {
-            display: none;
-            margin-top: 14px;
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-weight: 600;
-        }
-
-        .gateway-status.is-success {
-            display: block;
-            background: #eafaf0;
-            color: #166534;
-        }
-
-        .gateway-status.is-error {
-            display: block;
-            background: #fef2f2;
-            color: #b91c1c;
-        }
-
-        .gateway-status.is-info {
-            display: block;
-            background: #eff6ff;
-            color: #1d4ed8;
-        }
-
-        @media (max-width: 767px) {
-            .payments-hero {
-                padding: 24px;
-                border-radius: 18px;
-            }
-
-            .payment-bank-list li {
-                flex-direction: column;
-                gap: 6px;
-            }
-
-            .payment-bank-value {
-                text-align: left;
-            }
-        }
-    </style>
-
-    <div class="payments-page">
-        <div class="container mt-4">
-            <div class="row">
-                <div class="col-md-9 order-1">
-                    <div class="payments-hero mb-4">
-                        <div class="payments-kicker">
-                            <i class="bi bi-credit-card-2-front"></i>
-                            Secure Payments
-                        </div>
-                        <h1 class="mt-3 mb-2 fw-bold">Payment Information</h1>
-                        <p class="mb-0">
-                            Choose the payment method that works best for you. Indian authors can pay by QR code,
-                            international authors can use PayPal, and bank transfer details are listed below.
-                        </p>
-                    </div>
-
+    @include('partials.page-head', ['heading' => 'Payment information', 'lead' => 'Choose the payment method that works best for you. Indian authors can pay by QR code, international authors can use PayPal, and bank transfer details are listed below.'])
+    <div class="container dam-section dam-split payments-page">
+                <div>
                     <div class="row g-4">
                         @if ($paymentConfig['methods']['upi'] ?? true)
                         <div class="col-lg-6">
@@ -494,7 +225,7 @@
 
                         <div class="col-12">
                             <div class="payment-contact">
-                                <h4 class="fw-bold mb-3">Contact for Payment Assistance</h4>
+                                <h2>Contact for payment assistance</h2>
                                 <div class="mb-1"><strong>{{ $paymentConfig['contact']['name'] }}</strong></div>
                                 <div class="mb-1">{{ $paymentConfig['contact']['organisation'] }}</div>
                                 <div><strong>Phone:</strong> {{ $paymentConfig['contact']['phone'] }}</div>
@@ -503,12 +234,10 @@
                     </div>
                 </div>
 
-                <div class="col-md-3 order-2">
+                <aside>
                     @include('partials.quicklinks1')
                     @include('partials.top_editors')
-                </div>
-            </div>
-        </div>
+                </aside>
     </div>
 
     <script>
@@ -673,7 +402,7 @@
                             },
                             prefill: payload.prefill || {},
                             theme: {
-                                color: '{{ $razorpayConfig['theme_color'] ?? '#0d3b8e' }}'
+                                color: '{{ $razorpayConfig['theme_color'] ?? '#5c1030' }}'
                             },
                             modal: {
                                 ondismiss: function() {

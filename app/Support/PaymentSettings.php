@@ -60,8 +60,8 @@ class PaymentSettings
                 'swift' => SiteSettings::get('payment_bank_swift', config('payments.bank.swift')),
             ],
             'contact' => [
-                'name' => SiteSettings::get('payment_contact_name', 'IRGS Publisher'),
-                'organisation' => SiteSettings::get('payment_contact_organisation', 'International Research & Global Society'),
+                'name' => SiteSettings::get('payment_contact_name', config('brand.name')),
+                'organisation' => SiteSettings::get('payment_contact_organisation', config('brand.full_name')),
                 'phone' => SiteSettings::get('payment_contact_phone', '+91-7002207076'),
             ],
             'paypal_amount_options' => array_map(function ($option) use ($paypalCurrency) {

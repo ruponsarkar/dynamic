@@ -1,51 +1,19 @@
 @extends('layouts.app')
 
-@section('title', 'Conference')
-
-
+@section('title', 'Conference Proceedings')
 
 @section('content')
-
-<div>
-    <!-- MAIN CONTENT GRID -->
-    <div class="container mt-4">
-
-       <div class="row">
-
-           <!-- LEFT SECTION -->
-           <div class="col-md-9 order-1">
-            <div class="container-fluid">
-
-                <div class="row manuscript-bg pb-3">
-                    <div class=" manuscript-form pb-3 card cus-padding">
-                        
-                  
-                            <div class="card-body">
-                                <h1 class="title">Conference Proceedings</h1>
-                    
-                                @foreach ( $confrence as $item )
-                                
-                                <div class="card p-2">
-                                <a href="{{ asset('assets/conference/' . $item->file) }}" target="_blank">
-                                        <!-- 1st International Conference on ” New Horizons in Pharmaceutical Sciences and Biomedical Sciences” NHPBMS-2013, Dehradun (UK), Indi -->
-                                        {{ $loop->index + 1 }}  {{$item->title}}
-                                    </a>
-                                </div>
-                                @endforeach
-                            </div>
-                        
-
-                    </div>
-                </div>
-        
-            </div>
-
-
-           </div>
-
-           <!-- RIGHT SIDEBAR -->
-           <div class="col-md-3 order-2">
-              @include('partials.quicklinks1', ['extraQuickLinks' => [
+    @include('partials.page-head', ['heading' => 'Conference proceedings'])
+    <div class="container dam-section dam-split">
+        <div>
+            @forelse ($confrence as $item)
+                <a class="dam-proceeding" href="{{ asset('assets/conference/' . $item->file) }}" target="_blank" rel="noopener noreferrer">{{ $item->title }}</a>
+            @empty
+                <div class="dam-empty"><p>No conference proceedings have been published yet.</p></div>
+            @endforelse
+        </div>
+        <aside>
+            @include('partials.quicklinks1', ['extraQuickLinks' => [
                   ['label' => 'Indexing & abstracting', 'url' => url('indexing')],
                   ['label' => 'Publication fees', 'url' => url('publication-fees')],
                   ['label' => 'Open access policy', 'url' => url('open-access-policy-licensing-and-copyright')],
@@ -61,16 +29,6 @@
                   ['label' => 'Privacy statement', 'url' => url('privacy-statement')],
                   ['label' => 'Complaints and appeals', 'url' => url('complaints-and-appeals')],
               ]])
-
-
-           </div>
-
-
-
-       </div>
-   </div>
-</div>
-
-  
-
+        </aside>
+    </div>
 @endsection

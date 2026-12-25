@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     
      @php
-        $metaTitle = trim($__env->yieldContent('title', 'Corpus Scientific Publisher | Scholarly Journals'));
+        $metaTitle = trim($__env->yieldContent('title', config('brand.name') . ' | ' . config('brand.descriptor')));
         $metaDescription = trim($__env->yieldContent(
             'description',
-            'Explore the Corpus Scientific Publisher journal collection, discover recent research and find guidance for manuscript submissions.',
+            config('brand.full_name') . ': explore our journals, discover recent research and find guidance for manuscript submissions.',
         ));
-        $metaImage = trim($__env->yieldContent('meta_image', asset('fav/favicon-512x512.png')));
+        $metaImage = trim($__env->yieldContent('meta_image', asset('assets/brand-share.png')));
         $metaType = trim($__env->yieldContent('meta_type', 'website'));
         $metaRobots = trim($__env->yieldContent('meta_robots', request()->is('search', 'author/*', 'payments', 'manuscript', 'join-editor', 'join-reviewer') ? 'noindex,follow' : 'index,follow'));
         $canonicalUrl = url()->current();
@@ -23,9 +23,9 @@
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="robots" content="{{ $metaRobots }}">
-    <meta name="author" content="Corpus Scientific Publisher">
-    <meta name="theme-color" content="#0a2f63">
-    <meta name="msapplication-TileColor" content="#0056a3">
+    <meta name="author" content="{{ config('brand.full_name') }}">
+    <meta name="theme-color" content="{{ config('brand.theme_color') }}">
+    <meta name="msapplication-TileColor" content="{{ config('brand.theme_color') }}">
     <meta name="msapplication-TileImage" content="{{ asset('fav/favicon-128x128.png') }}">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -49,7 +49,7 @@
     <meta property="og:title" content="{{ $metaTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
-    <meta property="og:site_name" content="Corpus Scientific Publisher">
+    <meta property="og:site_name" content="{{ config('brand.name') }}">
     <meta property="og:image" content="{{ $metaImage }}">
     <meta property="og:image:alt" content="{{ $metaTitle }}">
 
@@ -60,153 +60,25 @@
 
 
 
-    <!--<title>@yield('title', 'Corpus Scientific Publisher')</title>-->
-    <!--<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/favicon/favicon-32x32.png') }}">-->
-    <!--<link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/favicon/favicon-16x16.png') }}">-->
-    <!--<link rel="shortcut icon" href="{{ asset('assets/favicon/favicon.ico') }}">-->
-    <!--<link rel="apple-touch-icon" href="{{ asset('assets/favicon/apple-touch-icon.png') }}">-->
-    <!--<link rel="manifest" href="{{ asset('assets/favicon/site.webmanifest') }}">-->
-
-    <!-- Bootstrap 5 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    {{-- Utility classes used by page content written in the admin panel --}}
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/dam.css') }}?v={{ filemtime(public_path('assets/css/dam.css')) }}">
 
-    <link href="{{ url('assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
-
-    <link rel="stylesheet" href="/assets/css/styles.css">
-
-
-
-    <style>
-        .article-affiliations { overflow-wrap: anywhere; line-height: 1.6; }
-        sup { font-size: .75em; line-height: 0; vertical-align: super; position: static; }
-    </style>
-    <!-- Custom -->
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-        }
-
-        .navbar-nav .nav-link {
-            /* font-weight: 600; */
-            font-size: 14px;
-        }
-
-        .hero-title {
-            font-size: 28px;
-            font-weight: 700;
-        }
-
-        .hero-sub {
-            font-size: 18px;
-            font-weight: 500;
-            color: #555;
-        }
-    </style>
-
-    <style>
-        body {
-            background-color: #f3f3f3;
-        }
-
-        .journal-title {
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.4;
-        }
-
-        @media (max-width: 544px) {
-            .journal-title {
-                font-size: 13px;
-            }
-        }
-
-        .subhead {
-            font-size: 18px;
-            font-weight: 500;
-            margin-top: 5px;
-        }
-
-        .section-title {
-            background: #0056a3;
-            padding: 10px;
-            color: white;
-            font-weight: bold;
-            font-size: 18px;
-        }
-
-        .card-title-custom {
-            background: #0056a3;
-            color: white;
-            padding: 10px;
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .link-list a {
-            display: block;
-            padding: 6px 0;
-            border-bottom: 1px solid #ddd;
-            color: #0056a3;
-            text-decoration: none;
-            font-size: 15px;
-        }
-
-        .link-list a:hover {
-            text-decoration: underline;
-        }
-
-        .footer {
-            background: #343539;
-            color: white;
-            padding: 15px;
-            /* text-align: center; */
-            /* margin-top: 40px; */
-        }
-        
-        
-        a.text-dark:hover {
-            text-decoration: underline;
-        }
-        
-    </style>
     @unless (request()->is('article/*'))
         @include('partials.site-schema')
     @endunless
     @yield('meta_tags')
-    <link rel="stylesheet" href="{{ asset('assets/css/publisher.css') }}?v={{ filemtime(public_path('assets/css/publisher.css')) }}">
 </head>
 
-<body class="publisher-site">
-    <a class="publisher-skip" href="#main-content">Skip to content</a>
+<body class="dam-site">
+    <a class="dam-skip" href="#main-content">Skip to content</a>
 
-    <div class="">
-        @include('partials.header')
-    </div>
-    <div class="pb-2">
-
-    </div>
-
-    {{-- <nav class="navbar navbar-expand-lg navbar-dark bg-nav-dark">
-        <div class="container">
-    
-            <a class="navbar-brand d-lg-none text-white" href="{{ url('/') }}">
-                <span class="h6 mb-0">WAFR</span>
-            </a>
-    
-            <button class="navbar-toggler" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-    
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                ...
-            </div>
-    
-        </div>
-    </nav> --}}
-
-
+    @include('partials.header')
 
     <main id="main-content">
         @yield('content')
@@ -214,10 +86,7 @@
 
     @include('partials.footer')
 
-    <script src="{{ url('assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ url('assets/js/main.js') }}"></script>
-
 </body>
 
 </html>
