@@ -3,12 +3,12 @@
     $activeJournalTab = $activeJournalTab ?? '';
     $headingTag = $headingTag ?? 'h1';
     $journalTabs = [
-        'about' => ['About', 'journal/'],
-        'current' => ['Current issue', 'current-issue/'],
-        'archive' => ['Archive', 'archives/'],
-        'editorial' => ['Editorial board', 'editorial-board/'],
-        'indexing' => ['Indexing', 'indexings/'],
-        'certificates' => ['Certificates', 'certificates/'],
+        'about' => ['About', 'journal/', 'info-circle'],
+        'current' => ['Current issue', 'current-issue/', 'journal-text'],
+        'archive' => ['Archive', 'archives/', 'archive'],
+        'editorial' => ['Editorial board', 'editorial-board/', 'people'],
+        'indexing' => ['Indexing', 'indexings/', 'patch-check'],
+        'certificates' => ['Certificates', 'certificates/', 'award'],
     ];
     $hasIssn = preg_match('/\d/', (string) ($journal->issn ?? ''));
 @endphp
@@ -19,17 +19,17 @@
             <div>
                 <{{ $headingTag }} class="dam-journalhead-title">{{ $journal->j_name }}</{{ $headingTag }}>
                 <p>
-                    @if($hasIssn)<span>ISSN {{ $journal->issn }}</span>@endif
-                    @if(!empty($journal->frequency))<span>{{ $journal->frequency }}</span>@endif
-                    @if(!empty($journal->format))<span>{{ $journal->format }}</span>@endif
-                    @if(!empty($journal->language))<span>{{ $journal->language }}</span>@endif
+                    @if($hasIssn)<span><i class="bi bi-upc-scan" aria-hidden="true"></i> ISSN {{ $journal->issn }}</span>@endif
+                    @if(!empty($journal->frequency))<span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ $journal->frequency }}</span>@endif
+                    @if(!empty($journal->format))<span><i class="bi bi-display" aria-hidden="true"></i> {{ $journal->format }}</span>@endif
+                    @if(!empty($journal->language))<span><i class="bi bi-translate" aria-hidden="true"></i> {{ $journal->language }}</span>@endif
                 </p>
             </div>
-            <a class="dam-button" href="{{ url('manuscript') }}">Submit to this journal</a>
+            <a class="dam-button" href="{{ url('manuscript') }}"><i class="bi bi-send" aria-hidden="true"></i> Submit to this journal</a>
         </div>
         <nav class="dam-tabs" aria-label="{{ $journal->j_name }} sections">
             @foreach($journalTabs as $tabKey => $tab)
-                <a href="{{ url($tab[1] . $journal->slug) }}" @if($activeJournalTab === $tabKey) aria-current="page" @endif>{{ $tab[0] }}</a>
+                <a href="{{ url($tab[1] . $journal->slug) }}" @if($activeJournalTab === $tabKey) aria-current="page" @endif><i class="bi bi-{{ $tab[2] }}" aria-hidden="true"></i> {{ $tab[0] }}</a>
             @endforeach
         </nav>
     </div>

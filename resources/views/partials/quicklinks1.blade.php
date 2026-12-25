@@ -1,9 +1,9 @@
 @php
     $quickLinks = [
-        ['label' => 'Author guidelines', 'url' => url('instructons-for-authors')],
-        ['label' => 'Review process', 'url' => url('review-process')],
-        ['label' => 'Publication ethics', 'url' => url('publication-ethics')],
-        ['label' => 'Contact editorial team', 'url' => url('contact-us')],
+        ['label' => 'Author guidelines', 'url' => url('instructons-for-authors'), 'icon' => 'file-earmark-text'],
+        ['label' => 'Review process', 'url' => url('review-process'), 'icon' => 'arrow-repeat'],
+        ['label' => 'Publication ethics', 'url' => url('publication-ethics'), 'icon' => 'shield-check'],
+        ['label' => 'Contact editorial team', 'url' => url('contact-us'), 'icon' => 'envelope'],
     ];
 
     foreach (($extraQuickLinks ?? []) as $extraLink) {
@@ -30,8 +30,8 @@
 @endphp
 <nav class="dam-quicklinks" aria-label="Quick links">
     <h2 class="dam-panel-head"><i class="bi bi-pen" aria-hidden="true"></i> For authors</h2>
-    <a class="dam-button" href="{{ url('manuscript') }}">Submit manuscript</a>
+    <a class="dam-button" href="{{ url('manuscript') }}"><i class="bi bi-send" aria-hidden="true"></i> Submit manuscript</a>
     @foreach ($quickLinks as $link)
-        <a href="{{ $link['url'] }}" @if (!empty($link['external'])) target="_blank" rel="noopener noreferrer" @endif>{{ $link['label'] }}</a>
+        <a href="{{ $link['url'] }}" @if (!empty($link['external'])) target="_blank" rel="noopener noreferrer" @endif><i class="bi bi-{{ $link['icon'] ?? 'link-45deg' }}" aria-hidden="true"></i> {{ $link['label'] }}</a>
     @endforeach
 </nav>

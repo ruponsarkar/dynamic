@@ -303,7 +303,7 @@
                     <small>PDF or DOCX.</small>
                 </div>
             </div>
-            <button class="dam-button" type="submit">Submit application</button>
+            <button class="dam-button" type="submit"><i class="bi bi-send" aria-hidden="true"></i> Submit application</button>
         </form>
     </div>
     <aside>@include('partials.quicklinks1')</aside>

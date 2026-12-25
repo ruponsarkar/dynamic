@@ -44,7 +44,7 @@ return [
         'base_url' => env('RAZORPAY_BASE_URL', 'https://api.razorpay.com'),
         'currency' => env('RAZORPAY_CURRENCY', 'INR'),
         'company_name' => env('RAZORPAY_COMPANY_NAME', 'DAM Publisher'),
-        'theme_color' => env('RAZORPAY_THEME_COLOR', '#001a66'),
+        'theme_color' => env('RAZORPAY_THEME_COLOR', '#c93a0c'),
     ],
 
 ];

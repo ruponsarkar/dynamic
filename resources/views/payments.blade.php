@@ -402,7 +402,7 @@
                             },
                             prefill: payload.prefill || {},
                             theme: {
-                                color: '{{ $razorpayConfig['theme_color'] ?? '#001a66' }}'
+                                color: '{{ $razorpayConfig['theme_color'] ?? '#c93a0c' }}'
                             },
                             modal: {
                                 ondismiss: function() {

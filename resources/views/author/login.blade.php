@@ -23,7 +23,7 @@
                         <input class="form-control" id="password" type="password" name="password" autocomplete="current-password" required>
                     </div>
                 </div>
-                <button class="dam-button dam-button-block" type="submit">Log in</button>
+                <button class="dam-button dam-button-block" type="submit"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Log in</button>
             </form>
             <p class="dam-auth-switch">New author? <a href="{{ route('author.register') }}">Create an account</a></p>
         </div>

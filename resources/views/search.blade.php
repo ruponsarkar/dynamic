@@ -9,7 +9,7 @@
             <form class="dam-searchform" action="{{ route('article.search') }}" method="GET" role="search">
                 <label class="visually-hidden" for="article-search">Title, author, keyword or DOI</label>
                 <input id="article-search" type="search" name="q" value="{{ $query }}" placeholder="Title, author, keyword or DOI">
-                <button class="dam-button" type="submit">Search</button>
+                <button class="dam-button" type="submit"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
             </form>
         </div>
     </div>
