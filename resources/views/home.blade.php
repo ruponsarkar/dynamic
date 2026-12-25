@@ -142,7 +142,7 @@
             <div>
                 <h2 id="join-heading">Be part of our research community</h2>
                 <p>Publish with us, or help authors strengthen their work as a reviewer or editor.</p>
-                <a class="dam-button dam-button-brass" href="{{ url('manuscript') }}">Submit manuscript</a>
+                <a class="dam-button dam-button-gold" href="{{ url('manuscript') }}">Submit manuscript</a>
             </div>
             <div>
                 <a href="{{ url('join-reviewer') }}"><strong>Join as a reviewer</strong>Support rigorous, constructive peer review.</a>

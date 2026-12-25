@@ -33,6 +33,8 @@
                 copies = originals.map(function (item) {
                     var copy = item.cloneNode(true);
                     copy.setAttribute('aria-hidden', 'true');
+                    // Keep the original's edge colour, so the loop back is not seen.
+                    copy.style.setProperty('--edge', getComputedStyle(item).getPropertyValue('--edge'));
                     copy.querySelectorAll('a').forEach(function (link) { link.tabIndex = -1; });
                     return track.appendChild(copy);
                 });

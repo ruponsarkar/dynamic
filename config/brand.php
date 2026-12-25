@@ -10,7 +10,7 @@ return [
     'short_full_name' => env('BRAND_SHORT_FULL_NAME', 'Discovery Academic Matrix'),
     'descriptor' => env('BRAND_DESCRIPTOR', 'International Academic & Research Publishing'),
     'tagline' => env('BRAND_TAGLINE', 'Connecting Knowledge, Discovering Excellence'),
-    'theme_color' => '#2c0818',
+    'theme_color' => '#001048',
 
     /*
     | The logo and journal covers come from the admin panel. Files listed here belong to
