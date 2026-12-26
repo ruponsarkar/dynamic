@@ -479,6 +479,36 @@
                             </div>
                         </div>
 
+                        <div class="col-lg-6">
+                            <div class="payment-card">
+                                <div class="payment-card-title">
+                                    <span class="payment-card-icon payment-icon-bank">
+                                        <i class="bi bi-bank"></i>
+                                    </span>
+                                    <span>Nigerian Payments</span>
+                                </div>
+
+                                <ul class="payment-bank-list">
+                                    <li>
+                                        <span class="payment-bank-label">Name</span>
+                                        <span class="payment-bank-value">Sodiq Ayobami Adeyemi</span>
+                                    </li>
+                                    <li>
+                                        <span class="payment-bank-label">Bank Name</span>
+                                        <span class="payment-bank-value">United Bank for Africa Plc</span>
+                                    </li>
+                                    <li>
+                                        <span class="payment-bank-label">Account Number</span>
+                                        <span class="payment-bank-value">2406420688</span>
+                                    </li>
+                                    <li>
+                                        <span class="payment-bank-label">Country</span>
+                                        <span class="payment-bank-value">Nigeria</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <div class="col-12">
                             <div class="payment-card">
                                 <div class="payment-card-title">
@@ -537,6 +567,20 @@
                                     <li>After completing the payment, authors must send the payment receipt or transaction proof to the editorial office.</li>
                                     <li>The editorial team will verify the payment and proceed with the publication process.</li>
                                 </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="payment-card">
+                                <div class="payment-card-title">
+                                    <span class="payment-card-icon payment-icon-paypal">
+                                        <i class="bi bi-info-circle"></i>
+                                    </span>
+                                    <span>Note For Nigerian Authors</span>
+                                </div>
+
+                                <p class="mb-2"><strong>Sodiq Ayobami Adeyemi</strong></p>
+                                <p class="mb-0">Sodiq Ayobami Adeyemi is our authorized representative in Nigeria. He is authorized to assist with and collect local payments from Nigerian authors on behalf of IRGS Publisher.</p>
                             </div>
                         </div>
 
