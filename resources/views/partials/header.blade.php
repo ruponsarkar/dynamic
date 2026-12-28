@@ -4,17 +4,18 @@
     $inAuthors = request()->is('instructons-for-authors', 'review-process', 'publication-ethics', 'processing-fee', 'copyrights', 'submit-article');
 @endphp
 <header class="dam-header">
-    <div class="dam-utility">
-        <div class="container">
-            <span><i class="bi bi-globe2" aria-hidden="true"></i> {{ config('brand.descriptor') }}</span>
-            <a href="{{ route('article.search') }}"><i class="bi bi-search" aria-hidden="true"></i> Search articles</a>
-            <a href="{{ $authorLoggedIn ? route('author.dashboard') : route('author.login') }}"><i class="bi bi-person" aria-hidden="true"></i> {{ $authorLoggedIn ? 'Author dashboard' : 'Author login' }}</a>
-        </div>
-    </div>
     <div class="container dam-masthead">
         @include('partials.brand')
+        <p class="dam-descriptor">{{ config('brand.descriptor') }}</p>
+        <div class="dam-masthead-links">
+            <a href="{{ route('article.search') }}"><i class="bi bi-search" aria-hidden="true"></i> Search articles</a>
+            <a href="{{ $authorLoggedIn ? route('author.dashboard') : route('author.login') }}"><i class="bi bi-person" aria-hidden="true"></i> {{ $authorLoggedIn ? 'Author dashboard' : 'Author login' }}</a>
+            <a class="dam-button" href="{{ url('manuscript') }}">Submit manuscript</a>
+        </div>
         <button class="dam-nav-toggle" type="button" aria-expanded="false" aria-controls="dam-nav"><i class="bi bi-list" aria-hidden="true"></i> <span>Menu</span></button>
-        <nav class="dam-nav" id="dam-nav" aria-label="Main navigation">
+    </div>
+    <div class="dam-navbar">
+        <nav class="container dam-nav" id="dam-nav" aria-label="Main navigation">
             <a href="{{ url('/') }}" @if(request()->is('/')) aria-current="page" @endif>Home</a>
             <details class="dam-menu">
                 <summary @if($inJournals) class="is-current" @endif>Journals</summary>
@@ -47,7 +48,12 @@
             <a href="{{ url('about-us') }}" @if(request()->is('about-us')) aria-current="page" @endif>About us</a>
             <a href="{{ url('payments') }}" @if(request()->is('payments')) aria-current="page" @endif>Payments</a>
             <a href="{{ url('contact-us') }}" @if(request()->is('contact-us')) aria-current="page" @endif>Contact</a>
-            <a class="dam-button" href="{{ url('manuscript') }}"><i class="bi bi-send" aria-hidden="true"></i> Submit manuscript</a>
+            {{-- Small screens only: the masthead links move in here --}}
+            <div class="dam-nav-extra">
+                <a href="{{ route('article.search') }}">Search articles</a>
+                <a href="{{ $authorLoggedIn ? route('author.dashboard') : route('author.login') }}">{{ $authorLoggedIn ? 'Author dashboard' : 'Author login' }}</a>
+                <a class="dam-button" href="{{ url('manuscript') }}">Submit manuscript</a>
+            </div>
         </nav>
     </div>
 </header>

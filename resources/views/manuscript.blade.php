@@ -9,7 +9,7 @@
             @include('partials.form-feedback')
             <form class="dam-form" method="POST" action="{{ url('submit_manuscript') }}" enctype="multipart/form-data">
                 @csrf
-                <h2><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Your manuscript</h2>
+                <h2>Your manuscript</h2>
                 <div class="dam-form-grid">
                     <div class="is-wide">
                         <label for="manuscript-title">Manuscript title</label>
@@ -49,7 +49,7 @@
                         <small id="manuscript-file-help">PDF or DOCX, up to 20 MB.</small>
                     </div>
                 </div>
-                <h2><i class="bi bi-person" aria-hidden="true"></i> Corresponding author</h2>
+                <h2>Corresponding author</h2>
                 <div class="dam-form-grid">
                     <div class="is-wide">
                         <label for="corresponding-author">Full name</label>
@@ -69,7 +69,7 @@
                         <textarea class="form-control" id="author-affiliation" name="affiliation" rows="3" required>{{ old('affiliation', $author->affiliation ?? '') }}</textarea>
                     </div>
                 </div>
-                <button type="submit" class="dam-button"><i class="bi bi-send" aria-hidden="true"></i> Submit manuscript</button>
+                <button type="submit" class="dam-button">Submit manuscript</button>
             </form>
         </div>
         <aside>

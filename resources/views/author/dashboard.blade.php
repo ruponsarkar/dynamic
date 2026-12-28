@@ -10,7 +10,7 @@
                 <p>Track your submissions and stay up to date with their editorial progress.</p>
             </div>
             <div class="dam-actions">
-                <a class="dam-button" href="{{ url('manuscript') }}"><i class="bi bi-send" aria-hidden="true"></i> Submit a manuscript</a>
+                <a class="dam-button" href="{{ url('manuscript') }}">Submit a manuscript</a>
                 <form method="POST" action="{{ route('author.logout') }}">
                     @csrf
                     <button class="dam-button dam-button-line" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out</button>
@@ -21,7 +21,7 @@
     <div class="container dam-section">
         @include('partials.form-feedback')
         <div class="dam-section-head">
-            <h2><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Manuscript submissions</h2>
+            <h2>Manuscript submissions</h2>
             <span>{{ $manuscripts->count() }} {{ \Illuminate\Support\Str::plural('submission', $manuscripts->count()) }}</span>
         </div>
         @if ($manuscripts->count())

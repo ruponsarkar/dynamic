@@ -13,7 +13,7 @@
                     <div class="dam-issues">
                         @foreach ($issues as $issue)
                             <a href="{{ url('archives/' . $journal->slug . '/' . $issue->volume_slug . '/' . $issue->slug) }}?i={{ $issue->id }}&v={{ $issue->v_id }}">
-                                <strong><i class="bi bi-journal-text" aria-hidden="true"></i> {{ $issue->name }}</strong>
+                                <strong>{{ $issue->name }}</strong>
                                 <span>{{ $issue->volume_name }}@if (!empty($issue->month)), {{ $issue->month }}@endif</span>
                             </a>
                         @endforeach

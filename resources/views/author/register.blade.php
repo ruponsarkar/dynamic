@@ -39,7 +39,7 @@
                         <input class="form-control" id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password" required>
                     </div>
                 </div>
-                <button class="dam-button dam-button-block" type="submit"><i class="bi bi-person-plus" aria-hidden="true"></i> Create account</button>
+                <button class="dam-button dam-button-block" type="submit">Create account</button>
             </form>
             <p class="dam-auth-switch">Already registered? <a href="{{ route('author.login') }}">Log in</a></p>
         </div>
