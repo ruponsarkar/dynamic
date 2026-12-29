@@ -126,6 +126,12 @@
     @csrf
     <h2 class="admin-form-title">Journal cover</h2>
     <p class="admin-form-help">Choose a clear, high-resolution image for the journal listing.</p>
+    @php($coverPhoto = \App\Support\JournalCover::describe($journal)['photo'])
+    @if($coverPhoto)
+    <p><img src="{{ asset('assets/journals/img/' . $coverPhoto) }}" alt="Current cover" style="width: 120px; height: auto; border: 1px solid #d9deea;"></p>
+    @else
+    <p>This journal is using the default cover.</p>
+    @endif
     <ul class="flex-outer">
       <div>
         <label for="phone">Change image</label>
@@ -134,6 +140,14 @@
       </div>
     </ul>
   </form>
+
+  @if($coverPhoto)
+  <form action="{{URL('updateJournalPhoto/'.$journal->j_id)}}" method="post" onsubmit="return confirm('Remove this cover image and use the default cover?');">
+    @csrf
+    <input type="hidden" name="remove_photo" value="1">
+    <button type="submit" class="btn btn-outline-danger">Remove image and use default cover</button>
+  </form>
+  @endif
 
 
 

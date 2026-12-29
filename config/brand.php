@@ -20,7 +20,7 @@ return [
     'retired_covers' => ['1793875637.jpg', '1793875751.jpg', '1793875782.jpg', '1793875847.jpg'],
 
     // Removed from the start of a journal's name on built-in covers.
-    'cover_drop_prefix' => 'Corpus Scientific ',
+    'cover_drop_prefix' => 'DAM ',
 
     'email' => env('BRAND_EMAIL'),
     'phone' => env('BRAND_PHONE', '+91 7002756501'),

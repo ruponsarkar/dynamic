@@ -857,6 +857,17 @@ class adminPanelController extends Controller
 
     function updateJournalPhoto(Request $request)
     {
+        // An empty photo makes the site draw its built-in cover. The uploaded file stays on disk.
+        if ($request->boolean('remove_photo')) {
+            journal::where('j_id', '=', $request->id)->update(['photo' => null]);
+            CachedJournals::forget();
+
+            return back()->with('message', 'Cover image removed. The default cover is now in use.');
+        }
+
+        $request->validate([
+            'photo' => 'required|mimes:jpg,jpeg,png,gif,webp',
+        ]);
 
         $photo = time() . '.' . $request->photo->extension();
 
